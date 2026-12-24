@@ -1,0 +1,19 @@
+{
+  "total_examples": 138400,
+  "unique_storms": 4817,
+  "test_storms": 964,
+  "horizon_hours": 6,
+  "mae_knots": 2.9414751663975784,
+  "rmse_knots": 4.876706222682776,
+  "r2": 0.9699838370123508,
+  "random_forest_mae_knots": 3.219758163182705,
+  "persistence_baseline_mae_knots": 3.5874911909795633,
+  "mae_by_basin_knots": {
+    "EP": 2.7368919470683535,
+    "NA": 2.848661159569485,
+    "NI": 2.8665460083571315,
+    "SI": 2.9531211238454946,
+    "SP": 3.1226210164476234,
+    "WP": 3.0277926318365838
+  }
+}

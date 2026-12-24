@@ -1,5 +1,5 @@
 import pandas as pd
-from cyclone.pipeline import make_examples
+from cyclone.pipeline import load_ibtracs, make_examples
 
 def test_six_hour_target_and_causal_change():
     frame = pd.DataFrame({
@@ -26,3 +26,21 @@ def test_storms_not_mixed_in_lags():
     })
     out = make_examples(frame)
     assert set(out["target_wind_6h"])=={50,95}
+
+
+def test_north_atlantic_basin_is_not_read_as_missing(tmp_path):
+    csv = tmp_path / "tracks.csv"
+    csv.write_text("SID,ISO_TIME,BASIN,LAT,LON,USA_WIND\n , , , , , \n"
+                   "A,2020-01-01 00:00:00,NA,10,-60,40\n")
+    assert load_ibtracs(csv)["basin"].tolist() == ["NA"]
+
+def test_three_hourly_tracks_pair_six_hours_apart():
+    frame = pd.DataFrame({
+        "sid":["A"]*5,
+        "time":pd.date_range("2020-01-01", periods=5, freq="3h", tz="UTC"),
+        "basin":["NA"]*5,"lat":[10]*5,"lon":[-60]*5,
+        "wind_kt":[40,45,50,55,60],"pressure_mb":[1000]*5,"storm_speed":[8]*5
+    })
+    out = make_examples(frame)
+    assert out["wind_kt"].tolist() == [40,50]
+    assert out["target_wind_6h"].tolist() == [50,60]
